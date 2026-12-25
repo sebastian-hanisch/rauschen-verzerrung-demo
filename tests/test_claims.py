@@ -428,3 +428,16 @@ def test_formula_numbers_for_the_two_group_design():
     """README: 60 % gegen 40 % (Δ = 20 Pp, Fairwert 50 %) braucht 97 Wettbewerbe je Lage (Fehlerniveau 5 %, Teststärke 80 %), 55 % gegen 45 % (Δ = 10 Pp) 392."""
     assert PW.whole_competitions(PW.n_two_groups(0.6, 0.4, 0.05, 0.8)) == 97
     assert PW.whole_competitions(PW.n_two_groups(0.55, 0.45, 0.05, 0.8)) == 392
+
+
+def test_the_ratio_of_the_needed_numbers_is_not_just_the_squared_ratio_of_the_differences():
+    """README, „Rauschen und Verzerrung gehen über 1/Δ² in N ein“: 544 aus den Δ, 592 aus den ungerundeten N, 577 aus den ganzen Zahlen."""
+    duel = EV.duel_row(1.5, 1.1, 100, False, True)
+    judge = EV.judge_row(C.DEFAULT_PERF_N, C.DEFAULT_JUDGES, 0.05, 0.0, C.DEFAULT_RUNS, 35)
+    n_duel = PW.n_two_groups(duel.p_good, duel.p_bad, 0.05, 0.8)
+    n_judge = PW.n_two_groups(judge.p_good, judge.p_bad, 0.05, 0.8)
+    assert (judge.delta / duel.delta) ** 2 == pytest.approx(544, rel=0.02)
+    assert n_duel / n_judge == pytest.approx(592, rel=0.02)
+    assert PW.whole_competitions(n_duel) / PW.whole_competitions(n_judge) == pytest.approx(577, abs=0.5)
+    assert (duel.p_good + duel.p_bad) / 2 == pytest.approx(0.752, abs=0.001)
+    assert (judge.p_good + judge.p_bad) / 2 == pytest.approx(0.767, abs=0.002)

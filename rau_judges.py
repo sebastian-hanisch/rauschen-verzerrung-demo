@@ -5,7 +5,7 @@ Chance verschiebt, dass die **Qualitätsbeste** gewinnt.
 Simulation mit gemeinsamen Zufallszahlen über alle Auftrittsnummern: Qualität, Rauschen und Zufallsreihenfolge der übrigen hängen am Auftretenden, nicht am Platz.
 Eigene, kompakte Fassung; sie importiert nichts aus anderen Demos.
 
-Note des Auftretenden auf Platz k (von 0 gezählt) von Richter j:  x[k, j] = q + σ·e[k, j] + β·(k - (n - 1)/2) + γ·A[k - 1],  A[k] = Mittel der Noten von Platz k,  A[-1] = 0.
+Note des Auftretenden auf Platz k (von 0 gezählt) von Richter j:  x[k, j] = q + σ·e[k, j] + κ·(k - (n - 1)/2) + γ·A[k - 1],  A[k] = Mittel der Noten von Platz k,  A[-1] = 0.
 Wertung = Mittel der Noten; es gewinnt die höchste Wertung.
 """
 

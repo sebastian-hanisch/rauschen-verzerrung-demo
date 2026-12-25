@@ -32,7 +32,7 @@ und nicht die Chance ohne Verzerrung: beim Auftritt liegt die Mitte bei 76,7 %, 
 - **Die Größenordnungen liegen weit auseinander.** Der Unterschied zwischen kleinster und größter Zahl ist das 577-Fache (16.157 gegen 28). Die erwartete Ordnung war nicht festgelegt; gemessen ist: Auftritt vor Elfmeterschießen vor Spielplan vor Hin- und Rückspiel, für diese Voreinstellungen und für beste gegen schlechteste von 24 Zuordnungen (Spielplan) bzw. von 10 Plätzen (Auftritt); die Zähleinheit „Wettbewerb“ ist je Modell verschieden groß. Mit 2 statt 24 Zuordnungen (Δ 0,51 Pp, siehe unten)
   läge der Spielplan hinter dem Hin- und Rückspiel. **Das Hin- und Rückspiel hat bei den Voreinstellungen den kleinsten Lagenunterschied** (Heim-Mittel 1,5, Auswärts-Mittel 1,1,
   Elo-Abstand 100, ohne Auswärtstorregel, mit Verlängerung), nicht den größten.
-- **Rauschen und Verzerrung gehen über 1/Δ² in N ein:** bei festem Fairwert wächst N etwa mit 1/Δ² (Halbierung von Δ vervierfacht N, an einem Beispiel gemessen: Faktor zwischen 3,8 und 4,2). Das erklärt den größten Teil der Spanne: das Verhältnis der Δ (31,37 gegen 1,35 Pp) ergibt quadriert rund 540, gemessen ist 577; die Modelle haben verschiedene Fairwerte.
+- **Rauschen und Verzerrung gehen über 1/Δ² in N ein:** bei festem Fairwert wächst N etwa mit 1/Δ² (Halbierung von Δ vervierfacht N, an einem Beispiel gemessen: Faktor zwischen 3,8 und 4,2). Das erklärt den größten Teil der Spanne: das Verhältnis der Δ (31,37 gegen 1,35 Pp) ergibt quadriert rund 544 (mit den gerundeten Werten 540), das Verhältnis der ungerundeten N ist 592. Den Unterschied machen zu etwa gleichen Teilen der andere Fairwert (75,2 gegen 76,7 %) und der Term −Δ²/2 in der Varianz, der beim großen Δ des Auftritts zählt (je rund 4 %); weil beim Auftritt auf ganze 28 Wettbewerbe aufgerundet wird (27,3), ergibt sich daraus das 577-Fache.
 - **Den Fairwert zu kennen spart keine Wettbewerbe:** gegen den als bekannt angenommenen Fairwert (die Mitte der beiden Lagen) braucht man in der besten Lage etwa doppelt so viele Wettbewerbe wie je Lage beim Vergleich zweier Lagen (Verhältnis 1,6 bis 2,0 in allen vier Modellen bei den Voreinstellungen);
   über beide Lagen zusammen ist die Zahl etwa gleich (zwei Lagen: 2 · N, beim Auftritt 56 gegen 45). In der Wirklichkeit ist der Fairwert unbekannt.
 - **Die Formel trifft die Teststärke bei diesen vier Zahlen N:** die über beide Binomialverteilungen gerechnete Teststärke liegt zwischen 79,9 und 82,9 % (Ziel 80 %); gewürfelt (4.000 Wiederholungen) beim Hin- und Rückspiel 79,0 % bei 80,0 % nach der exakten Rechnung. Bei kleinem N und Fairwerten nahe 0,9 weicht die Normalnäherung deutlich ab:
@@ -57,7 +57,7 @@ Vier eigene, kompakte Modelle (nichts aus den anderen Demos importiert) und ein 
   (Gleichstand an der Spitze zu gleichen Teilen) in der besten und schlechtesten von 24 Zuordnungen; beste und schlechteste werden an der ersten Hälfte der Läufe nach den mittleren Punkten der Stärksten ausgewählt und an der zweiten Hälfte gemessen (dann beeinflusst die Auswahl die Messung nicht).
 - **Hin- und Rückspiel** (`rau_duel.py`): Poisson-Tore mit Heim-Mittel und Auswärts-Mittel für gleich starke Teams, Elo-Abstand d → Torratenfaktoren 10^(±d/800) (Annahme); Entscheidung nach der Tor-Summe; optional Auswärtstorregel (bei gleicher Summe zählen die Auswärtstore) und Verlängerung (30 Minuten, ein Drittel der Torrate, im Stadion des Rückspiel-Gastgebers; mit Regel gewinnt bei gleich vielen Toren
   mit mindestens einem Tor je Seite die Gastmannschaft), danach Elfmeterschießen 50 : 50. Gemessen wird die Chance der **stärkeren** Mannschaft weiterzukommen, mit und ohne das Rückspiel zu Hause. Exakte Rechnung (Faltung der Auswärts- und der Heim-Differenz).
-- **Auftrittsreihenfolge** (`rau_judges.py`): n Auftretende mit wahrer Qualität Normal(0, 1), J Kampfrichter, Rauschen 0,5 je Note; Note von Richter j für den Auftretenden auf Platz k: q + 0,5·e + β·(k − (n − 1)/2) + γ·(vorherige Panelnote) mit Drift β und Angleichung (γ > 0) oder Kontrast (γ < 0); Wertung = Mittel; die höchste Wertung gewinnt. Gemessen wird die
+- **Auftrittsreihenfolge** (`rau_judges.py`): n Auftretende mit wahrer Qualität Normal(0, 1), J Kampfrichter, Rauschen 0,5 je Note; Note von Richter j für den Auftretenden auf Platz k: q + 0,5·e + κ·(k − (n − 1)/2) + γ·(vorherige Panelnote) mit Drift κ und Angleichung (γ > 0) oder Kontrast (γ < 0); Wertung = Mittel; die höchste Wertung gewinnt. Gemessen wird die
   Chance der **Qualitätsbesten** auf jedem Platz (die übrigen in Zufallsreihenfolge), Δ ist bester gegen schlechtesten Platz.
 - **Elfmeterschießen** (`rau_shootout.py`): fünf Schüsse je Mannschaft, danach Sudden Death in Paaren; ein Schütze trifft mit p, im Rückstand mit p − d (Druck); die stärkere Mannschaft trifft mit p, die schwächere mit p − Vorsprung; ABAB oder ABBA. Exakte Rechnung (Regelzeit als Verteilung über Torstände, Sudden Death in geschlossener Form). Δ: stärkere Mannschaft schießt zuerst gegen als zweite.
 - **Benötigte Zahl** (`rau_power.py`): Zweistichproben-Test auf gleiche Anteile (je N Wettbewerbe in beiden Lagen, gemeinsamer Anteil unter der Nullhypothese) oder Einstichproben-Test gegen den Fairwert (die Mitte beider Lagen, als bekannt angenommen; sie kann von der Chance ohne Verzerrung abweichen, beim Auftritt um rund 5 Pp); Formel in der Normalnäherung, exakte Teststärke über beide Binomialverteilungen, gewürfelte Teststärke mit dem Zufallsgenerator der Demo.
@@ -150,14 +150,12 @@ Alle Formeln stehen im 📐-Expander der App; Annahmen, Grenzen und Fragen stehe
 - **Sequentielle Tests** (feste Stoppregel mit Korrektur), Bayes'sche Alternativen und Mehrfachtests über alle vier Modelle gemeinsam.
 - **PDF-Export.**
 
-## Literatur (nicht im Volltext gelesen, Angaben nicht geprüft)
+## Literatur
 
-- Maher, M. J. (1982): Modelling association football scores. *Statistica Neerlandica* 36 (3), 109–118 (unabhängige Poisson-Tore; Original nicht eingesehen).
-- Skellam, J. G. (1946): The frequency distribution of the difference between two Poisson variates belonging to different populations. *Journal of the Royal Statistical Society* 109 (3), 296 (aus dem Gedächtnis).
-- Bruine de Bruin, W. (2005): Acta Psychologica (Noten steigen laut Suchausschnitt mit der Auftrittsposition; Titel und Seiten nicht eingesehen).
-- Miller, J. B., Sanjurjo, A. (2018): Surprised by the Hot Hand Fallacy? A Truth in the Law of Small Numbers. *Econometrica* 86 (6) (nur als Hinweis auf den Hot-Hand-Messfehler; die Demo prüft ihn nicht).
-- Fleiss, J. L., Levin, B., Paik, M. C.: *Statistical Methods for Rates and Proportions* (Stichprobengrößen für Anteile; Formeln aus dem Gedächtnis, Ausgabe und Seiten nicht eingesehen; die Normalnäherung ist hier durch die exakte Binomialrechnung geprüft).
-- Steele, G. L., Lea, D., Flood, C. H. (2014): Fast splittable pseudorandom number generators. *OOPSLA 2014*, 453–472 (SplitMix64; Original nicht eingesehen).
+- Miller, J. B., Sanjurjo, A. (2018): Surprised by the Hot Hand Fallacy? A Truth in the Law of Small Numbers. *Econometrica* 86 (6), 2019–2047 (gelesen: Zusammenfassung und Einleitung der Vorabfassung arXiv:1902.01265). Nur als Hinweis auf den Hot-Hand-Messfehler: Die Trefferquote direkt nach Trefferserien liegt in endlichen Folgen unabhängiger Versuche mit fester Trefferwahrscheinlichkeit im Erwartungswert unter dieser Wahrscheinlichkeit; die Demo prüft das nicht.
+- Steele, G. L., Lea, D., Flood, C. H. (2014): Fast splittable pseudorandom number generators. *OOPSLA 2014*, 453–472 (gelesen: Herleitung von SplitMix). Die hier benutzte Fassung mit fester Schrittweite und ihre Konstanten stehen in S. Vigna, `splitmix64.c` (2015, gelesen).
+
+Für die Modellannahmen (Poisson-Tore, Drift, Anker, Druck) nennt die Demo keine Quelle. Die Formel für N ist durch die exakte Binomialrechnung geprüft (siehe Verifikation).
 
 ## Verifikation
 
@@ -170,7 +168,7 @@ Alle Formeln stehen im 📐-Expander der App; Annahmen, Grenzen und Fragen stehe
 
 ## Tests
 
-484 Tests, rund 190 Sekunden seriell (gemessen am 2026-11-18 auf einem Rechner, auf dem parallele Sitzungen liefen; `python -m pytest tests -q`).
+485 Tests (`python -m pytest tests -q`); seriell rund 190 Sekunden (gemessen am 2026-11-18 mit 484 Tests auf einem Rechner, auf dem parallele Sitzungen liefen).
 
 ## Dateistruktur
 

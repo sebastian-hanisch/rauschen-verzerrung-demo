@@ -351,7 +351,7 @@ Dabei ist $q_{\mathrm{Verl.}}$ die Chance in Verlängerung (ein Drittel der Torr
 
 **Auftrittsreihenfolge.** Note von Richter $j$ für den Auftretenden auf Platz $k$:
 
-$$x_{k,j} = q + \sigma e_{k,j} + \beta\left(k - \tfrac{n-1}{2}\right) + \gamma A_{k-1}, \qquad A_k = \tfrac{1}{J}\sum_j x_{k,j}$$
+$$x_{k,j} = q + \sigma e_{k,j} + \kappa\left(k - \tfrac{n-1}{2}\right) + \gamma A_{k-1}, \qquad A_k = \tfrac{1}{J}\sum_j x_{k,j}$$
 
 Die höchste Wertung $A_k$ gewinnt; $P_{\mathrm{gut}}$ und $P_{\mathrm{schlecht}}$ gehören zur besten und schlechtesten Auftrittsnummer der Qualitätsbesten.
 
@@ -359,7 +359,7 @@ Die höchste Wertung $A_k$ gewinnt; $P_{\mathrm{gut}}$ und $P_{\mathrm{schlecht}
 
 **Rauschgrenze.** Chance der Stärksten an der Spitze einer fairen Liga mit $k$ Partien je Paar, Stärken $s_i = -0{,}3\,i$ (logistisch), Siegchance $1/(1+e^{-(s_i - s_j)})$, Gleichstand zu gleichen Teilen.
 
-**Literatur** (nicht im Volltext gelesen, Angaben nicht geprüft): Maher (1982) zu Poisson-Toren im Fußball; Bruine de Bruin (2005) zu Auftrittsplätzen bei Noten (nach Suchausschnitt); Miller und Sanjurjo (2018) zum Hot-Hand-Messfehler; Fleiss, Levin und Paik: Statistical Methods for Rates and Proportions (Formeln der benötigten Stichprobengröße für Anteile).
+**Literatur.** Zum Hot-Hand-Messfehler: Miller und Sanjurjo (2018), Surprised by the Hot Hand Fallacy?, Econometrica 86(6) (Zusammenfassung und Einleitung der Vorabfassung arXiv:1902.01265 gelesen). Die Formel für die benötigte Zahl ist durch die exakte Binomialrechnung geprüft.
         """
     )
 
