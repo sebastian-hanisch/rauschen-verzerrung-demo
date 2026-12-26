@@ -120,6 +120,17 @@ Weiter unten: die **Kernfrage**, vier **🔬 Experimente** (wachsendes Beispiel,
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/pech-oder-benachteiligt-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Manche Dinge im Wettbewerb haben mit dem Können nichts zu tun und können doch mitentscheiden: wer zuerst auftritt, wer beim Elfmeterschießen beginnt, wie der Spielplan aussieht, wer das zweite Spiel zu Hause hat. Diese Demo fragt, wie oft man hinschauen muss, um eine solche Benachteiligung vom Zufall zu trennen. Sie rechnet vier Fälle in erfundenen Modellen durch, in denen man weiß, wer am stärksten ist, und gibt für jeden aus, wie stark die Lage die Siegchance verschiebt und wie viele Wettbewerbe man dafür beobachten müsste. Je kleiner der Unterschied, desto größer ist diese Zahl: Bei halbem Unterschied braucht man rund viermal so viele. Über echte Wettbewerbe sagen die Modelle nichts.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/pech-oder-benachteiligt-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert die Messung", expanded=True):
     st.markdown(
         """
@@ -312,6 +323,24 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/pech-oder-benachteiligt-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind vier Modelle mit bekannter stärkster Seite. Gesucht sind je Modell der Unterschied $\Delta$ ihrer Siegchance zwischen bester und schlechtester Lage und die Zahl $N$ beobachteter Wettbewerbe je Lage, ab der ein Test diesen Unterschied mit der gewünschten Wahrscheinlichkeit findet.
+
+| Symbol | Bedeutung |
+|---|---|
+| $P_{\mathrm{gut}}$, $P_{\mathrm{schlecht}}$ | Siegchance der stärksten Seite in der besten und in der schlechtesten Lage |
+| $\Delta$ | Differenz der beiden Siegchancen |
+| $\bar p$ | Mittelwert der beiden Siegchancen |
+| $\alpha$ | Fehlerniveau: Wahrscheinlichkeit eines Fehlalarms |
+| $1-\beta$ | Teststärke: Wahrscheinlichkeit, einen echten Unterschied zu finden |
+| $N$ | beobachtete Wettbewerbe je Lage |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/pech-oder-benachteiligt-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Lesehilfe.** Gegeben sind vier Modelle mit bekannter wahrer Stärke; gesucht sind je Modell der Lagenunterschied $\Delta$ und die Zahl $N$ beobachteter Wettbewerbe, die ihn gegen den Zufall sichtbar macht. Dieser Block fasst die Modelle zusammen (eine Skizze, nicht die vollständigen Programme); alle Definitionen stehen im Quelltext (`rau_plan.py`, `rau_duel.py`, `rau_judges.py`, `rau_shootout.py`, `rau_power.py`).
